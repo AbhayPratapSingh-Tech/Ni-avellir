@@ -201,8 +201,8 @@ Nidavellir/
 | **PLP sort & filter modal** | `features/products/ProductsFilterModal.tsx` + `PriceRangeSlider.tsx` + `GET /products/filters` |
 | **Product detail (PDP) + review teaser** | `features/products/ProductDetailScreen.tsx` |
 | **Cart (address card, stock chips, Hit the Anvil)** | `features/cart/CartScreen.tsx` (variant size/color on line; qty keyed by `variantId`) |
-| **PDP size / color variants** | `features/products/ProductDetailScreen.tsx` + `@nidavellir/shared` `productVariants` helpers (cart/order lines use `variantId`; local path verified on branch `variants`) |
-| **Variant migrate (UAT)** | `npm run migrate:product-variants --workspace apps/api` (`nidavellir_uat` only; run after PR `variants` → `uat`) |
+| **PDP size / color variants** | `features/products/ProductDetailScreen.tsx` + `@nidavellir/shared` `productVariants` helpers (cart/order lines use `variantId`; on `uat` via PR #37) |
+| **Variant migrate (UAT)** | `npm run migrate:product-variants --workspace apps/api` (`nidavellir_uat` only; already run after PR #37 — 36 apparel docs) |
 | **Coupon offers modal (empty Apply)** | `features/cart/CouponOffersModal.tsx` — `GET /coupons` filtered by public or `userIds` (Mongo id / phone) |
 | **Cart state (Redux slice)** | `features/cart/cartSlice.ts` |
 | **Checkout flow** | `features/checkout/CheckoutScreen.tsx` |

@@ -10,12 +10,12 @@ All notable changes to this project will be documented here.
 - Cart `PATCH/DELETE /items` accept body `{ productId, variantId?, quantity? }` (legacy path `/:productId` still works without a variant).
 - Mock catalog + seed write `variants`. UAT in-place migrate: `npm run migrate:product-variants --workspace apps/api` (refuses any DB other than `nidavellir_uat` unless `MIGRATE_ALLOW_PRODUCTION=yes` after a later `Nidavellir` promote). Prefer migrate over seed on UAT so themed anime names/art stay.
 - **Local verified** on `nidavellir_dev`: apparel ATC/order without `variantId` → `422`; with size → cart line + COD `201` (line snapshot includes `variantId` / size); variant stock and top-level `product.stock` both decrement.
-- Branch **`variants`** (pushed) also includes **PLP filters upgrade 1**. Next: PR into `uat`, then run `migrate:product-variants` on `nidavellir_uat`. Production Atlas stays untouched until UAT sign-off.
+- **UAT:** PR #37 (`variants` → `uat`) merged with PLP filters. `migrate:product-variants` applied on `nidavellir_uat` (36 updated, themed names/art kept). Migrate script reads `apps/api/.env.development` correctly (same `apiRoot` path as theme-uat). Production Atlas still untouched until a later `Nidavellir` promote + production migrate.
 
 ### PLP filters upgrade 1
 
 - Normal product list uses a **Filters** button that opens a premium bottom sheet (header badge, dual-range price slider, franchise See All, sticky Clear All / Show Results). Option lists come from `GET /products/filters` (catalog min/max, franchises, ratings, sorts). If that route is not deployed yet, the app assembles the same options from categories / franchises / price-sorted product queries so the slider still works. Applied query uses `minPrice` / `maxPrice` / `franchise` / `minRating` / `inStockOnly` on `GET /products` (and the mock catalog). Category chips stay visible with a franchise filter. Curated rails ignore the controls. Floating cart button removed from PLP and Search. Size is not a list filter yet.
-- Merged into branch **`variants`** with product variants so one UAT PR can carry both.
+- Merged into branch **`variants`** with product variants; both landed on `uat` via PR #37.
 
 ### Render production branch is `todo`
 

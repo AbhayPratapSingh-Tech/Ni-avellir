@@ -35,8 +35,8 @@ function databaseName(uri: string) {
 }
 
 function uatUriFromDevFile() {
-  const here = path.dirname(fileURLToPath(import.meta.url));
-  const envPath = path.resolve(here, '../../../.env.development');
+  const apiRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const envPath = path.join(apiRoot, '.env.development');
   const raw = fs.readFileSync(envPath, 'utf8');
   const line = raw.split('\n').find((row) => row.startsWith('MONGODB_URI='));
   if (!line) throw new Error('MONGODB_URI missing from apps/api/.env.development');
