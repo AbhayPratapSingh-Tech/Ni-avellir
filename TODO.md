@@ -203,8 +203,8 @@ See git history / `PROJECT_PROGRESS.md` for the college-demo stack (mock catalog
 - [ ] **Back-in-stock alerts** — wishlist / PDP subscribe; in-app notification now, push later; dedupe.
 - [ ] **Price-drop alerts** — threshold or any drop; preferences + dedupe.
 - [ ] **Product comparison** — 2–4 SKUs side-by-side (price, rating, specs, stock, discount).
-- [x] **PLP filters upgrade 1** — price / franchise / rating / in-stock on the normal list via Filters modal + dual-range slider; options from `GET /products/filters` (mock + assemble fallback). Size stays on **Product variants**. On branch `variants` with the variants work (one upcoming UAT PR).
-- [x] **Product variants** — size / color with per-variant stock (apparel PDP chips; local cart→COD order with `variantId` verified on `nidavellir_dev`). Still open: PR `variants` → `uat`, then `migrate:product-variants` on `nidavellir_uat`; promote to `Nidavellir` + production migrate after UAT sign-off.
+- [x] **PLP filters upgrade 1** — price / franchise / rating / in-stock on the normal list via Filters modal + dual-range slider; options from `GET /products/filters` (mock + assemble fallback). Size stays on **Product variants**. On `uat` via PR #37 with product variants.
+- [x] **Product variants** — size / color with per-variant stock (apparel PDP chips; local cart→COD verified; PR #37 merged to `uat`; `migrate:product-variants` ran on `nidavellir_uat` — 36 apparel docs updated). Still open: promote to `Nidavellir` + production migrate (`MIGRATE_ALLOW_PRODUCTION=yes`) after UAT sign-off.
 - [ ] **Search improvements** — recent + trending, typo tolerance / synonyms, autocomplete, zero-result analytics (Atlas Search if Mongo text is weak).
 - [ ] **Reorder** — one-tap from past Order Details.
 - [ ] **Deep links** — `nidavellir://product/:id` (+ web fallback) for share, push, marketing.
