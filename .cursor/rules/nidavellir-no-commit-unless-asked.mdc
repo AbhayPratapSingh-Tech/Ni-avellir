@@ -1,0 +1,22 @@
+---
+description: Never git commit or push unless the user explicitly asks in that message.
+alwaysApply: true
+---
+
+# No commit / push unless asked
+
+Do **not** run `git commit`, `git push`, or open a PR unless the **current user message** clearly asks for that action (e.g. “commit”, “create a commit”, “push”, “open a PR”).
+
+## These do **not** authorize a commit
+
+- “Implement the plan”, “do it”, “ship the feature”, “finish the todos”
+- Plan todos that say “open PR” / “push” — still ask or wait for an explicit “commit” / “open the PR”
+- Docs-on-finish, CI green, “ready to merge”, or a clean working tree
+- A prior turn where the user said commit once — that permission does not carry forward
+
+## Allowed without asking
+
+- `git status` / `git diff` / `git log` (read-only)
+- Drafting commit message **text** in chat when asked for lines only — never run `git commit` for that
+
+If unclear, ask. Prefer leaving changes uncommitted over guessing.

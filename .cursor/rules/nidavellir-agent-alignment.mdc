@@ -18,6 +18,7 @@ Before implementing features or refactors, follow **`AI_AGENT_GUIDE.md`** at the
 7. Forms → shared validation patterns (`lib/addressValidation.ts` for addresses).
 8. When the change is finished, update the matching markdown in that same turn (`.cursor/rules/nidavellir-docs-on-finish.mdc`). Live-switch and payment behavior always include `PROJECT_INSIGHTS.md` and `AI_AGENT_GUIDE.md`.
 9. Do not push directly to `Nidavellir` or `uat`. Those branches change only through a pull request.
+10. **No `git commit` / `git push` / PR** unless the current message explicitly asks. Implementing a plan or completing todos is not permission — see `.cursor/rules/nidavellir-no-commit-unless-asked.mdc`.
 
 ## Live flip reminder
 

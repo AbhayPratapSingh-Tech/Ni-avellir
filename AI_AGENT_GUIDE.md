@@ -14,7 +14,7 @@ Related: `PROJECT_INSIGHTS.md` (incl. **Craft patterns**), `ARCHITECTURE.md`, `a
 4. **Branch on `intent.demoMode`** for Razorpay UI (demo sheet vs `react-native-razorpay` + `/confirm`).
 5. **New Architecture stays off** until libs are stable (see Podfile / `gradle.properties`). Character Vault uses `react-native-filament` on the old arch first; do not flip New Arch solely for Filament.
 6. **Prefer repository + Redux patterns already in the app** — do not invent parallel data layers.
-7. **Never create a git commit unless the user explicitly asks** in that message. Draft commit message lines / `git status` summaries are fine; do **not** run `git commit` (or `git push`) on your own. If unclear, ask first. Same rule applies after “give me commit lines” — lines only, no commit.
+7. **Never create a git commit unless the user explicitly asks** in that message (words like “commit”, “create a commit”, “push”, “open a PR”). Draft commit message lines / `git status` summaries are fine; do **not** run `git commit` or `git push` on your own. **Not** authorization: “implement the plan”, finishing todos, docs-on-finish, or a plan row that mentions a PR — still wait for an explicit ask. If unclear, ask first. Same after “give me commit lines” — lines only, no commit. Cursor rule: `.cursor/rules/nidavellir-no-commit-unless-asked.mdc`.
 
 ---
 
