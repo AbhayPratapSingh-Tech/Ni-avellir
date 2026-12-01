@@ -91,9 +91,9 @@ Patterns that solid commerce / API projects get right. Knowing *why* these exist
 ### Product variants (size / color)
 
 - **Problem:** Apparel sold as a single stock pool cannot track size sell-outs; cart lines collapse wrong when two sizes share a product id.
-- **Approach:** Embed `variants[]` on the product; cart/order identity is `productId + variantId`; PDP requires a selection; UAT data is migrated in place (`migrate:product-variants`, DB `nidavellir_uat` only) before promoting to `Nidavellir`.
+- **Approach:** Embed `variants[]` on the product; cart/order identity is `productId + variantId`; PDP requires a selection; UAT data is migrated in place (`migrate:product-variants`, DB `nidavellir_uat` only) before promoting to `Nidavellir`. Branch `variants` also carries PLP filters upgrade 1 for one UAT PR.
 - **Where:** `packages/shared/src/productVariants.ts`, product model, cart/orders, `ProductDetailScreen`, `apps/api/src/scripts/migrate-product-variants.ts`.
-- **Live check (UAT):** apparel PDP shows S–XL; ATC without size → 422 / blocked; migrate sample JSON shows per-size stock; production Atlas untouched until promote.
+- **Live check (local `nidavellir_dev`):** apparel ATC/order without `variantId` → `422`; with size → cart line + COD `201` (order line name includes size); variant stock and `product.stock` both decrement. **UAT still open:** PR `variants` → `uat`, then migrate; production Atlas untouched until promote.
 
 ### Idempotent checkout
 
@@ -190,7 +190,7 @@ Patterns that solid commerce / API projects get right. Knowing *why* these exist
 
 ## Current Status
 
-Phases 1–9 + live API features are complete for the college/demo ship. **Live default:** mobile `dataSource: 'api'` → Render Free + Atlas (`ni-avellir.onrender.com`). Render production deploy branch **`todo`** (`render.yaml` + dashboard). UAT stays on branch `uat`. Resend verify email live (`EMAIL_DEMO_MODE=false`); register returns tokens even if verify-email send fails. Also shipped: Character Vault v1, All Reviews, visual search, For you, Anime `tag` facet, Drop Zone, bundles, AI assistant, store locator, PLP filters upgrade 1, idempotent checkout + 30m payment reconcile, Checkout Payment summary / Buy now / Razorpay cancel UX, GitHub Actions CI (lint / typecheck / test / build), abuse limits (OTP send 5/min with typed 429s; AI chat unlimited), order-history and best-seller indexes. Optional next: Jest/Supertest, custom email domain, FCM, store builds, licensed vault GLBs. Tracking: `PROJECT_PROGRESS.md` and `TODO.md`.
+Phases 1–9 + live API features are complete for the college/demo ship. **Live default:** mobile `dataSource: 'api'` → Render Free + Atlas (`ni-avellir.onrender.com`). Render production deploy branch **`todo`** (`render.yaml` + dashboard). UAT stays on branch `uat`. Resend verify email live (`EMAIL_DEMO_MODE=false`); register returns tokens even if verify-email send fails. Also shipped: Character Vault v1, All Reviews, visual search, For you, Anime `tag` facet, Drop Zone, bundles, AI assistant, store locator, PLP filters upgrade 1, idempotent checkout + 30m payment reconcile, Checkout Payment summary / Buy now / Razorpay cancel UX, GitHub Actions CI (lint / typecheck / test / build), abuse limits (OTP send 5/min with typed 429s; AI chat unlimited), order-history and best-seller indexes. **On branch `variants` (pushed, not on UAT yet):** apparel size/color variants (local cart→COD with `variantId` verified) merged with PLP filters. Next: PR → `uat` + migrate `nidavellir_uat`. Optional next: Jest/Supertest, custom email domain, FCM, store builds, licensed vault GLBs. Tracking: `PROJECT_PROGRESS.md` and `TODO.md`.
 
 ## Live Database + API (how to go beyond mock)
 

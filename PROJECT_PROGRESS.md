@@ -136,12 +136,12 @@ Prefer shipping live API changes on branch **`todo`** (Render production). Keep 
 - PDP All Reviews + author delete + hosted review avatar: **Complete**.
 - Visual search + For you Home rail: **Complete**.
 - Anime `tag` facet + Render on **`Nidavellir`**: **Complete**.
-- Product variants (size/color + per-variant stock): **Complete on UAT path** (branch `variants` → PR `uat`; migrate `nidavellir_uat`). Production/`Nidavellir` promote after UAT sign-off.
+- Product variants (size/color + per-variant stock): **Local-complete** on branch `variants` (pushed; PLP filters upgrade 1 merged in). Cart → COD order with `variantId` verified on `nidavellir_dev` (422 without size; stock decrements per size). **Open:** PR into `uat` + `migrate:product-variants` on `nidavellir_uat`. Production/`Nidavellir` promote after UAT sign-off.
 - Idempotent checkout + payment reconcile + register/Buy now/Payment summary UX: **Complete** (merged via PR #22).
 - Atomic inventory (reserve / release / no oversell): **Complete**.
 - Privacy Policy + Contact + Raise a query (3-tab Sheets + local status): **Complete**.
 - Engineering portfolio roadmap (E1–E5): **Partial** — atomic inventory + idempotent pay/webhooks + CI quality gates + abuse limits + query indexes + XP ledger and rewards **Complete**; public-coupon server discount / state machine / Jest / outbox / RAG eval and visual-search photo baseline **Open** (see `TODO.md` scorecard).
 - Phase 10 reliability & security: **Partial** — money-path + inventory hardening **Complete**; privacy policy in-app **Complete**; CI gates **Complete** (PR #26); rate limits **Complete** (authz still open); Jest/account deletion/monitoring still open (see `TODO.md`).
 - Phase 11 customer ops & store: **Partial** — Sheets support intake **Complete**; tracking/invoices/admin/FCM/store builds still open (see `TODO.md`).
-- Phase 12 discovery / upgrades: **Partial** — Rune rewards and refund-before-ship **Complete**; **PLP filters upgrade 1** (price, franchise, rating, in-stock + Filters modal) **Complete** (size remains on Product variants); the rest of the phase is still open (see `TODO.md`).
+- Phase 12 discovery / upgrades: **Partial** — Rune rewards and refund-before-ship **Complete**; **PLP filters upgrade 1** **Complete** (on `variants` with product variants; size stays on PDP, not a list filter); product variants **Local-complete** (UAT PR/migrate still open); the rest of the phase is still open (see `TODO.md`).
 - Phase 13 premium UX & release polish: Not started (see `TODO.md`).
