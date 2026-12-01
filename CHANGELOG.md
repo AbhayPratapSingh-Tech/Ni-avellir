@@ -4,9 +4,18 @@ All notable changes to this project will be documented here.
 
 ## Unreleased
 
+### Product variants (UAT first)
+
+- Apparel (and apparel-like limited drops) expose size variants `S / M / L / XL` with per-variant stock. PDP chips pick a size before add-to-cart / Buy now; cart lines are `productId + variantId`; checkout and atomic inventory reserve/release the selected size. Non-apparel products keep product-level stock.
+- Cart `PATCH/DELETE /items` accept body `{ productId, variantId?, quantity? }` (legacy path `/:productId` still works without a variant).
+- Mock catalog + seed write `variants`. UAT in-place migrate: `npm run migrate:product-variants --workspace apps/api` (refuses any DB other than `nidavellir_uat` unless `MIGRATE_ALLOW_PRODUCTION=yes` after a later `Nidavellir` promote). Prefer migrate over seed on UAT so themed anime names/art stay.
+- **Local verified** on `nidavellir_dev`: apparel ATC/order without `variantId` → `422`; with size → cart line + COD `201` (line snapshot includes `variantId` / size); variant stock and top-level `product.stock` both decrement.
+- Branch **`variants`** (pushed) also includes **PLP filters upgrade 1**. Next: PR into `uat`, then run `migrate:product-variants` on `nidavellir_uat`. Production Atlas stays untouched until UAT sign-off.
+
 ### PLP filters upgrade 1
 
 - Normal product list uses a **Filters** button that opens a premium bottom sheet (header badge, dual-range price slider, franchise See All, sticky Clear All / Show Results). Option lists come from `GET /products/filters` (catalog min/max, franchises, ratings, sorts). If that route is not deployed yet, the app assembles the same options from categories / franchises / price-sorted product queries so the slider still works. Applied query uses `minPrice` / `maxPrice` / `franchise` / `minRating` / `inStockOnly` on `GET /products` (and the mock catalog). Category chips stay visible with a franchise filter. Curated rails ignore the controls. Floating cart button removed from PLP and Search. Size is not a list filter yet.
+- Merged into branch **`variants`** with product variants so one UAT PR can carry both.
 
 ### Render production branch is `todo`
 
